@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Espresso Power Control</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="panel">
+      <h1>Espresso Power Control</h1>
+      <p id="statusLine">Insert smartcard</p>
+
+      <section class="card">
+        <label for="pinInput">Smartcard PIN</label>
+        <input id="pinInput" type="password" inputmode="numeric" autocomplete="off" />
+        <button id="authButton" class="primary">Authenticate</button>
+      </section>
+
+      <section class="actions">
+        <button id="start3" class="action">Start 3-minute session</button>
+        <button id="start5" class="action">Start 5-minute session</button>
+        <button id="stop" class="danger">Stop power</button>
+      </section>
+
+      <section class="status-grid">
+        <div><strong>State:</strong> <span id="state">IDLE</span></div>
+        <div><strong>Card:</strong> <span id="card">No</span></div>
+        <div><strong>Power:</strong> <span id="power">Off</span></div>
+        <div><strong>Remaining:</strong> <span id="remaining">0</span>s</div>
+        <div><strong>Identity:</strong> <span id="identity">-</span></div>
+        <div><strong>Error:</strong> <span id="error">-</span></div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

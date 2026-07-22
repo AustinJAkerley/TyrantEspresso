@@ -1,0 +1,30 @@
+[Unit]
+Description=Step Certificate Authority
+After=network.target
+Wants=step-ca.socket
+
+[Service]
+Type=simple
+User=stepca
+Group=stepca
+WorkingDirectory=/etc/step-ca
+Environment=STEPPATH=/etc/step-ca
+ExecStart=/usr/local/bin/step-ca /etc/step-ca/config.json
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectControlGroups=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+RestrictRealtime=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+ReadWritePaths=/etc/step-ca /var/log/step-ca
+ProtectDevices=true
+
+[Install]
+WantedBy=multi-user.target

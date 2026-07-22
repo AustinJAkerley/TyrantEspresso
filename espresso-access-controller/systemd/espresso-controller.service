@@ -1,0 +1,34 @@
+[Unit]
+Description=Espresso Access Controller
+After=network.target pcscd.service graphical.target
+Wants=pcscd.service
+
+[Service]
+Type=simple
+User=espressoctl
+Group=espressoctl
+SupplementaryGroups=gpio plugdev
+WorkingDirectory=/opt/espresso-access-controller
+Environment=PYTHONUNBUFFERED=1
+Environment=ESPRESSO_CONTROLLER_CONFIG=/etc/espresso-controller/config.toml
+ExecStart=/opt/espresso-access-controller/.venv/bin/python -m espresso_controller.main --config /etc/espresso-controller/config.toml
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ProtectControlGroups=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+RestrictRealtime=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+ReadWritePaths=/var/log/espresso-controller /run
+# Keep device access available for GPIO and USB smartcard readers.
+PrivateDevices=false
+DevicePolicy=auto
+
+[Install]
+WantedBy=multi-user.target

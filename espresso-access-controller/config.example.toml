@@ -1,0 +1,48 @@
+[relay]
+gpio_pin = 17
+active_high = true
+
+[override_button]
+gpio_pin = 27
+pull_up = true
+bounce_seconds = 0.15
+duration_seconds = 180
+
+[sessions]
+allowed_durations = [180, 300]
+
+[smartcard]
+enabled = true
+use_fake = false
+
+# Mode: "pkcs11" (default) for cryptographic cards or "sle4442" for memory cards
+mode = "sle4442"
+
+# ========== PKCS#11 Mode (Cryptographic Cards) ==========
+# Only needed if mode = "pkcs11"
+# pkcs11_module = "/usr/lib/opensc-pkcs11.so"
+# token_label = "AUTH TOKEN"
+# certificate_label = "AUTH CERT"
+# private_key_label = "AUTH KEY"
+
+# ========== SLE4442 Mode (Memory Cards) ==========
+# Only needed if mode = "sle4442"
+server_signing_key = "/etc/espresso-controller/server_signing_key.pem"
+
+# Common to all modes
+ca_bundle = "/etc/espresso-controller/trusted-ca.pem"
+required_eku = "1.3.6.1.5.5.7.3.2"
+required_policy_oid = ""
+authentication_timeout_seconds = 15
+authentication_validity_seconds = 30
+failed_retry_delay_seconds = 3
+
+[step_ca]
+enabled = true
+url = "http://127.0.0.1:9000"
+provisioner_name = "espresso-admin"
+provisioner_password = "espresso-controller"
+
+[admin]
+# Admin API token for certificate management (should be strong in production)
+api_token = "change-me-in-production"

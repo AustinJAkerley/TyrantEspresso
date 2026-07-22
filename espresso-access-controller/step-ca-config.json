@@ -1,0 +1,41 @@
+{
+  "root": "/etc/step-ca/certs/root_ca.crt",
+  "crt": "/etc/step-ca/certs/intermediate_ca.crt",
+  "key": "/etc/step-ca/secrets/intermediate_ca_key",
+  "db": {
+    "type": "badger",
+    "dataSource": "/etc/step-ca/db"
+  },
+  "logger": {
+    "format": "json"
+  },
+  "authority": {
+    "provisioners": [
+      {
+        "type": "ACME",
+        "name": "acme"
+      },
+      {
+        "type": "JWK",
+        "name": "admin",
+        "key": {
+          "use": "sig",
+          "kty": "EC",
+          "kid": "espresso-admin",
+          "crv": "P-256",
+          "x": "",
+          "y": "",
+          "d": ""
+        }
+      }
+    ]
+  },
+  "tls": {
+    "cipherSuites": [
+      "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+      "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256"
+    ],
+    "minVersion": 1.2,
+    "maxVersion": 1.3
+  }
+}
